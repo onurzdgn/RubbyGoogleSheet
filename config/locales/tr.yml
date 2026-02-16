@@ -1,0 +1,34 @@
+tr:
+  activerecord:
+    models:
+      product: "Ürün"
+    attributes:
+      product:
+        name: "İsim"
+        category: "Kategori"
+        stock: "Stok"
+        price: "Fiyat"
+        is_active: "Aktif"
+    errors:
+      models:
+        product:
+          attributes:
+            name:
+              blank: "İsim boş bırakılamaz."
+              too_long: "İsim en fazla %{count} karakter olabilir."
+            category:
+              blank: "Kategori boş bırakılamaz."
+              too_long: "Kategori en fazla %{count} karakter olabilir."
+            stock:
+              blank: "Stok belirtilmeli."
+              not_a_number: "Stok sayı olmalı."
+              not_an_integer: "Stok tam sayı olmalı."
+              greater_than_or_equal_to: "Stok %{count} ve üzeri olmalı."
+            price:
+              blank: "Fiyat gerekli."
+              not_a_number: "Fiyat sayı olmalı."
+              greater_than_or_equal_to: "Fiyat %{count} veya daha yüksek olmalı."
+              less_than: "Fiyat %{count} değerinden küçük olmalı."
+              too_many_decimals: "Fiyat en fazla iki ondalık haneye sahip olabilir."
+            is_active:
+              inclusion: "Aktif alanı evet/hayır olmalı."
