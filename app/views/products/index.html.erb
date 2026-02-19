@@ -36,7 +36,14 @@
             <td class="actions">
               <%= link_to "Göster", product, class: "btn btn-secondary" %>
               <%= link_to "Düzenle", edit_product_path(product), class: "btn btn-secondary" %>
-              <%= link_to "Sil", product, class: "btn btn-secondary", data: { turbo_method: :delete, turbo_confirm: "Silmek istediğine emin misin?" } %>
+              <%= button_to "Sil",
+                            product,
+                            method: :delete,
+                            form_class: "inline-form",
+                            form: {
+                              onsubmit: "return confirm('Silmek istediğine emin misin?');"
+                            },
+                            class: "btn btn-secondary" %>
             </td>
           </tr>
         <% end %>
