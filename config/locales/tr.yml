@@ -32,3 +32,12 @@ tr:
               too_many_decimals: "Fiyat en fazla iki ondalık haneye sahip olabilir."
             is_active:
               inclusion: "Aktif alanı evet/hayır olmalı."
+  products:
+    index:
+      title: "Ürünler"
+    create:
+      created: "Ürün oluşturuldu."
+    update:
+      updated: "Ürün güncellendi."
+    destroy:
+      destroyed: "Ürün silindi."
