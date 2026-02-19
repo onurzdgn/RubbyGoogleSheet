@@ -1,5 +1,12 @@
-<h1><%= t("products.create.title") %></h1>
+<div class="container">
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <h1 style="margin:0"><%= t("products.create.title", default: "Yeni Ürün") %></h1>
+        <div class="muted"><%= t("products.create.subtitle") %></div>
+      </div>
+    </div>
 
-<%= render "form", product: @product %>
-
-<p><%= link_to "Geri", products_path %></p>
+    <%= render "form", product: @product %>
+  </div>
+</div>

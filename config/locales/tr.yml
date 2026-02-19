@@ -40,10 +40,13 @@ tr:
   products:
     index:
       title: "Ürünler"
+      subtitle: "Ürün listesi"
     create:
       title: "Yeni Ürün Oluştur"
+      subtitle: "Yeni bir üürün oluştur"
       created: "Ürün oluşturuldu."
     update:
+      title: "Ürünü GÜncelle"
       updated: "Ürün güncellendi."
     destroy:
       destroyed: "Ürün silindi."

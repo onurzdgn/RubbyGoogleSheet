@@ -1,8 +1,12 @@
-<h1>Ürünü Düzenle</h1>
+<div class="container">
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <h1 style="margin:0"><%= t("products.update.title") %></h1>
+        <div class="muted"><%= @product.name %></div>
+      </div>
+    </div>
 
-<%= render "form", product: @product %>
-
-<p>
-  <%= link_to "Göster", @product %> |
-  <%= link_to "Geri", products_path %>
-</p>
+    <%= render "form", product: @product %>
+  </div>
+</div>

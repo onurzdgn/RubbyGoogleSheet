@@ -1,11 +1,27 @@
-<h1><%= @product.name %></h1>
+<div class="container">
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <h1 style="margin:0"><%= @product.name %></h1>
+        <div class="muted"><%= @product.category %></div>
+      </div>
+      <div class="actions">
+        <%= link_to "Düzenle", edit_product_path(@product), class: "btn btn-secondary" %>
+        <%= link_to "Geri", products_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
 
-<p><strong><%= Product.human_attribute_name(:category) %>:</strong> <%= @product.category %></p>
-<p><strong><%= Product.human_attribute_name(:stock) %>:</strong> <%= @product.stock %></p>
-<p><strong><%= Product.human_attribute_name(:price) %>:</strong> <%= number_to_currency(@product.price) %></p>
-<p><strong><%= Product.human_attribute_name(:is_active) %>:</strong> <%= @product.is_active? ? "Evet" : "Hayır" %></p>
-
-<p>
-  <%= link_to "Düzenle", edit_product_path(@product) %> |
-  <%= link_to "Geri", products_path %>
-</p>
+    <div class="card" style="padding:16px; box-shadow:none; border:1px solid #e5e7eb;">
+      <p><strong><%= Product.human_attribute_name(:stock) %>:</strong> <%= @product.stock %></p>
+      <p><strong><%= Product.human_attribute_name(:price) %>:</strong> <%= number_to_currency(@product.price) %></p>
+      <p>
+        <strong><%= Product.human_attribute_name(:is_active) %>:</strong>
+        <% if @product.is_active? %>
+          <span class="pill pill-success">Aktif</span>
+        <% else %>
+          <span class="pill pill-muted">Pasif</span>
+        <% end %>
+      </p>
+    </div>
+  </div>
+</div>

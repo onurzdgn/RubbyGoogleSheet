@@ -1,32 +1,46 @@
-<h1><%= t("products.index.title") %></h1>
+<div class="container">
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <h1 style="margin:0"><%= t("products.index.title") %></h1>
+        <div class="muted"><%= t("products.index.subtitle")%></div>
+      </div>
+      <%= link_to "Yeni Ürün", new_product_path, class: "btn btn-primary" %>
+    </div>
 
-<p><%= link_to "Yeni Ürün", new_product_path %></p>
-
-<table>
-  <thead>
-    <tr>
-      <th><%= Product.human_attribute_name(:name) %></th>
-      <th><%= Product.human_attribute_name(:category) %></th>
-      <th><%= Product.human_attribute_name(:stock) %></th>
-      <th><%= Product.human_attribute_name(:price) %></th>
-      <th><%= Product.human_attribute_name(:is_active) %></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @products.each do |product| %>
-      <tr>
-        <td><%= product.name %></td>
-        <td><%= product.category %></td>
-        <td><%= product.stock %></td>
-        <td><%= number_to_currency(product.price) %></td>
-        <td><%= product.is_active? ? "Evet" : "Hayır" %></td>
-        <td>
-          <%= link_to "Göster", product %> |
-          <%= link_to "Düzenle", edit_product_path(product) %> |
-          <%= link_to "Sil", product, data: { turbo_method: :delete, turbo_confirm: "Silmek istediğine emin misin?" } %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+    <table class="table">
+      <thead>
+        <tr>
+          <th><%= Product.human_attribute_name(:name) %></th>
+          <th><%= Product.human_attribute_name(:category) %></th>
+          <th><%= Product.human_attribute_name(:stock) %></th>
+          <th><%= Product.human_attribute_name(:price) %></th>
+          <th><%= Product.human_attribute_name(:is_active) %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @products.each do |product| %>
+          <tr>
+            <td><%= product.name %></td>
+            <td><%= product.category %></td>
+            <td><%= product.stock %></td>
+            <td><%= number_to_currency(product.price) %></td>
+            <td>
+              <% if product.is_active? %>
+                <span class="pill pill-success">Aktif</span>
+              <% else %>
+                <span class="pill pill-muted">Pasif</span>
+              <% end %>
+            </td>
+            <td class="actions">
+              <%= link_to "Göster", product, class: "btn btn-secondary" %>
+              <%= link_to "Düzenle", edit_product_path(product), class: "btn btn-secondary" %>
+              <%= link_to "Sil", product, class: "btn btn-secondary", data: { turbo_method: :delete, turbo_confirm: "Silmek istediğine emin misin?" } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

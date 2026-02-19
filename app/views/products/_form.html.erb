@@ -10,32 +10,35 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name %><br>
-    <%= form.text_field :name %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, placeholder: "Örnek: MacBook Air" %>
   </div>
 
-  <div>
-    <%= form.label :category %><br>
-    <%= form.text_field :category %>
+  <div class="field">
+    <%= form.label :category %>
+    <%= form.text_field :category, placeholder: "Örnek: Bilgisayar" %>
   </div>
 
-  <div>
-    <%= form.label :stock %><br>
+  <div class="field">
+    <%= form.label :stock %>
     <%= form.number_field :stock, min: 0, step: 1 %>
   </div>
 
-  <div>
-    <%= form.label :price %><br>
+  <div class="field">
+    <%= form.label :price %>
     <%= form.number_field :price, min: 0, step: 0.01 %>
   </div>
 
-  <div>
-    <%= form.label :is_active %>
-    <%= form.check_box :is_active %>
+  <div class="field">
+    <label>
+      <%= form.check_box :is_active %>
+      <span>Aktif</span>
+    </label>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="actions">
+    <%= form.submit(@product.persisted? ? "Güncelle" : "Oluştur", class: "btn btn-primary") %>
+    <%= link_to "Geri", products_path, class: "btn btn-secondary" %>
   </div>
 <% end %>
