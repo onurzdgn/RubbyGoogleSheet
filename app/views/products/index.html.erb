@@ -1,0 +1,32 @@
+<h1><%= t("products.index.title") %></h1>
+
+<p><%= link_to "Yeni Ürün", new_product_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= Product.human_attribute_name(:name) %></th>
+      <th><%= Product.human_attribute_name(:category) %></th>
+      <th><%= Product.human_attribute_name(:stock) %></th>
+      <th><%= Product.human_attribute_name(:price) %></th>
+      <th><%= Product.human_attribute_name(:is_active) %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @products.each do |product| %>
+      <tr>
+        <td><%= product.name %></td>
+        <td><%= product.category %></td>
+        <td><%= product.stock %></td>
+        <td><%= number_to_currency(product.price) %></td>
+        <td><%= product.is_active? ? "Evet" : "Hayır" %></td>
+        <td>
+          <%= link_to "Göster", product %> |
+          <%= link_to "Düzenle", edit_product_path(product) %> |
+          <%= link_to "Sil", product, data: { turbo_method: :delete, turbo_confirm: "Silmek istediğine emin misin?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

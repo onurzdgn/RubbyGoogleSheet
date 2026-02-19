@@ -1,0 +1,11 @@
+<h1><%= @product.name %></h1>
+
+<p><strong><%= Product.human_attribute_name(:category) %>:</strong> <%= @product.category %></p>
+<p><strong><%= Product.human_attribute_name(:stock) %>:</strong> <%= @product.stock %></p>
+<p><strong><%= Product.human_attribute_name(:price) %>:</strong> <%= number_to_currency(@product.price) %></p>
+<p><strong><%= Product.human_attribute_name(:is_active) %>:</strong> <%= @product.is_active? ? "Evet" : "Hayır" %></p>
+
+<p>
+  <%= link_to "Düzenle", edit_product_path(@product) %> |
+  <%= link_to "Geri", products_path %>
+</p>
