@@ -1,4 +1,9 @@
 tr:
+  errors:
+    format: "%{message}"
+    template:
+      header: "%{count} hata kaydedilmesine engel oldu."
+      body: "Lütfen aşağıdaki alanları kontrol et:"
   activerecord:
     models:
       product: "Ürün"
@@ -36,8 +41,20 @@ tr:
     index:
       title: "Ürünler"
     create:
+      title: "Yeni Ürün Oluştur"
       created: "Ürün oluşturuldu."
     update:
       updated: "Ürün güncellendi."
     destroy:
       destroyed: "Ürün silindi."
+  number:
+    currency:
+      format:
+        unit: "₺"
+        delimiter: "."
+        separator: ","
+  helpers:
+    submit:
+      product:
+        create: "Ürün Oluştur"
+        update: "Ürünü Güncelle"
