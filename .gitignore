@@ -33,3 +33,5 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+# Ignore Google service account JSON credentials.
+/config/credentials/*.json
