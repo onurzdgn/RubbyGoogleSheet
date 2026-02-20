@@ -5,7 +5,15 @@
         <h1 style="margin:0"><%= t("products.index.title") %></h1>
         <div class="muted"><%= t("products.index.subtitle")%></div>
       </div>
-      <%= link_to "Yeni Ürün", new_product_path, class: "btn btn-primary" %>
+      <div class="btn-group">
+        <%= link_to "Yeni Ürün", new_product_path, class: "btn btn-primary" %>
+        <%= button_to "Senkronize Et",
+                      full_sync_products_path,
+                      method: :post,
+                      class: "btn btn-secondary",
+                      form_class: "inline-form",
+                      data: { turbo: false } %>
+      </div>
     </div>
 
     <table class="table">

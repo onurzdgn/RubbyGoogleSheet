@@ -1,4 +1,5 @@
 class Product < ApplicationRecord
+  after_commit :enqueue_sheet_sync, on: %i[create update destroy]
   before_validation :normalize_strings
 
   validates :name, presence: true, length: { maximum: 120 }
@@ -21,5 +22,9 @@ class Product < ApplicationRecord
     return if price == price.round(2)
 
     errors.add(:price, :too_many_decimals)
+  end
+
+  def enqueue_sheet_sync
+    ProductSheetSyncJob.perform_later
   end
 end
