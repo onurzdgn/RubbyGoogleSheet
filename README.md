@@ -2,6 +2,33 @@
 
 Bu projede ürün verilerini Google Sheets ile çift yönlü senkron olacak şekilde kurdum. Tek tuşla (Senkronize Et) önce Sheet’teki kayıtları içeri alıp ardından uygulamadaki güncel veriyi tekrar Sheet’e yazıyorum. Ürün oluşturma/güncelleme/silme işlemleri arka planda otomatik olarak Sheet’e yansıyor.
 
+### Sıfırdan Kurulum
+1. Gereksinimler: Ruby 3.2.10, MySQL 8+, Bundler, Google Sheets API açık bir servis hesabı.
+2. Depoyu klonla ve dizine gir:
+   ```
+   git clone <repo_url>
+   cd crud_gsheet
+   ```
+3. Bağımlılıkları kur:
+   ```
+   bundle install
+   ```
+4. Ortam değişkenlerini ayarla: `.env` dosyasına Sheet bilgilerini yaz (dotenv yüklü):
+   ```
+   SHEET_ID=google_sheet_id
+   SHEET_TAB=Sayfa1   # Sekme adı farklıysa değiştir, yazmak zorunda değilsin, varsayılan Sayfa1
+   ```
+5. Servis hesabı anahtarını `config/credentials/service-account.json` konumuna koy; Sheet’e “Düzenleyici” izni ver.
+6. Veritabanını hazırla (MySQL çalışıyor olmalı):
+   ```
+   bin/rails db:create db:migrate
+   ```
+7. Uygulamayı çalıştır:
+   ```
+   bin/rails s
+   ```
+   Geliştirmede Active Job varsayılan async adaptörü ile çalışır; ekstra worker açmaya gerek yok. 
+
 ### Kurulum
 1. `.env` dosyasına Sheet bilgilerini yazdım:
    ```
